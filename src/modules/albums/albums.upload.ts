@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface';
 import { existsSync, mkdirSync } from 'fs';
 import { diskStorage } from 'multer';
@@ -32,4 +33,50 @@ export const multerOpts: MulterOptions = {
       callback(null, `${safeName}${extname(file.originalname)}`);
     },
   }),
+  fileFilter: (req, file, callback) => {
+    const allowedMimeTypes = [
+      'image/jpeg',
+      'image/jpg',
+      'image/png',
+      'image/gif',
+      'image/webp',
+      'image/svg+xml',
+      'image/bmp',
+      'image/tiff',
+    ];
+
+    // Check mime type
+    if (!allowedMimeTypes.includes(file.mimetype)) {
+      return callback(
+        new BadRequestException(
+          `Invalid file type. Only image files are allowed. Received: ${file.mimetype}`,
+        ),
+        false,
+      );
+    }
+
+    const allowedExtensions = [
+      '.jpg',
+      '.jpeg',
+      '.png',
+      '.gif',
+      '.webp',
+      '.svg',
+      '.bmp',
+      '.tiff',
+      '.tif',
+    ];
+    const fileExtension = extname(file.originalname).toLowerCase();
+
+    if (!allowedExtensions.includes(fileExtension)) {
+      return callback(
+        new BadRequestException(
+          `Invalid file extension. Only image files are allowed. Received: ${fileExtension}`,
+        ),
+        false,
+      );
+    }
+
+    callback(null, true);
+  },
 };

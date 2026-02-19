@@ -34,16 +34,20 @@ export class AlbumsService {
 
   async findAll() {
     const data = await this.albumsRepository.find({
+      relations: { user: true },
+      select: { user: { id: true } },
       order: { updatedAt: 'DESC' },
     });
 
-    return {
-      data,
-    };
+    return data;
   }
 
   async findOne(id: string) {
-    const album = await this.albumsRepository.findOne({ where: { id } });
+    const album = await this.albumsRepository.findOne({
+      where: { id },
+      relations: { user: true },
+      select: { user: { id: true } },
+    });
     if (!album) {
       throw new NotFoundException(`Album with ID ${id} not found`);
     }
@@ -56,9 +60,7 @@ export class AlbumsService {
       order: { updatedAt: 'DESC' },
     });
 
-    return {
-      data,
-    };
+    return data;
   }
 
   async update(
