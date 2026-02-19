@@ -1,73 +1,132 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# Photographer Portfolio - Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
-
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Backend API for the Photographer Portfolio application built with NestJS.
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+A RESTful API built with [NestJS](https://github.com/nestjs/nest) framework, providing authentication, album management, and file upload functionality.
+
+## Prerequisites
+
+- **Node.js** (v16 or higher)
+- **npm** or **yarn**
+- **PostgreSQL** (v12 or higher)
 
 ## Installation
 
 ```bash
-$ npm install
+npm install
 ```
 
-## Running the app
+## Environment Configuration
+
+1. Copy the `.env.example` file to `.env`:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+cp .env.example .env
 ```
 
-## Test
+2. Update the `.env` file with your configuration:
+
+```env
+APP_MODE=DEVELOPMENT
+
+# Database Configuration
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_USERNAME=postgres
+POSTGRES_PASSWORD=your_password
+POSTGRES_DB=portfolio
+
+JWT_SECRET=your-secret-jwt-key
+```
+
+**Important**: Make sure to update the following:
+
+- `POSTGRES_PASSWORD`: Your PostgreSQL password
+- `JWT_SECRET`: A strong secret key for JWT token generation
+
+## Database Setup
+
+1. Make sure PostgreSQL is installed and running
+
+2. Create the database:
 
 ```bash
-# unit tests
-$ npm run test
+# Using createdb command
+createdb portfolio
 
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+# Or using psql
+psql -U postgres -c "CREATE DATABASE portfolio;"
 ```
 
-## Support
+3. Run database migrations:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```bash
+npm run typeorm:migrate
+```
 
-## Stay in touch
+## Running the Application
 
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```bash
+# Development mode (with auto-reload)
+npm run start:dev
+
+# Production mode
+npm run start:prod
+
+# Standard mode
+npm run start
+```
+
+The API will be available at `http://localhost:3000`
+
+## API Endpoints
+
+### Authentication
+
+- `POST /auth/signup` - User registration
+- `POST /auth/login` - User login
+- `POST /auth/forgot-password` - Request password reset
+- `POST /auth/reset-password` - Reset password
+
+### Albums
+
+- `GET /albums` - Get all albums (requires authentication)
+- `GET /albums/:id` - Get album by ID (requires authentication)
+- `POST /albums` - Create new album (requires authentication)
+- `PATCH /albums/:id` - Update album (requires authentication)
+- `DELETE /albums/:id` - Delete album (requires authentication)
+
+### Users
+
+- `PATCH /users/profile` - Update user profile (requires authentication)
+
+## Project Structure
+
+```
+src/
+├── modules/
+│   ├── auth/          # Authentication module
+│   ├── albums/        # Album management module
+│   └── users/         # User management module
+├── typeorm/           # Database configuration and migrations
+├── app.module.ts      # Root application module
+└── main.ts            # Application entry point
+```
+
+## File Uploads
+
+Uploaded files are stored in the `uploads/` directory. Make sure this directory has appropriate write permissions.
+
+## Tech Stack
+
+- **Framework**: NestJS
+- **Database**: PostgreSQL
+- **ORM**: TypeORM
+- **Authentication**: JWT (JSON Web Tokens)
+- **Language**: TypeScript
 
 ## License
 
-Nest is [MIT licensed](LICENSE).
+MIT
