@@ -18,7 +18,7 @@ export class UsersController {
 
   @Patch(':id/profile')
   @UseGuards(JwtAuthGuard)
-  updateProfile(
+  async updateProfile(
     @Param('id') id: string,
     @Body() updateProfileDto: UpdateUserDto,
     @CurrentUser() user: User,
@@ -27,6 +27,10 @@ export class UsersController {
     if (user.id !== id) {
       throw new ForbiddenException('You can only update your own profile');
     }
-    return this.usersService.update(id, updateProfileDto);
+    const data = await this.usersService.update(id, updateProfileDto);
+    return {
+      data,
+      message: 'Profile updated successfully',
+    };
   }
 }

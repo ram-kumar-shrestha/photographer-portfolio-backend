@@ -11,24 +11,40 @@ export class AuthController {
 
   @Post('signup')
   async signup(@Body() signupDto: SignupDto) {
-    return this.authService.signup(signupDto);
+    const data = await this.authService.signup(signupDto);
+    return {
+      data,
+      message: 'Signup successful',
+    };
   }
 
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(@Body() loginDto: LoginDto) {
-    return this.authService.login(loginDto);
+    const data = await this.authService.login(loginDto);
+    return {
+      data,
+      message: 'Login successful',
+    };
   }
 
   @Post('forgot-password')
   @HttpCode(HttpStatus.OK)
   async forgotPassword(@Body() forgotPasswordDto: ForgotPasswordDto) {
-    return this.authService.forgotPassword(forgotPasswordDto);
+    const data = await this.authService.forgotPassword(forgotPasswordDto);
+    return {
+      data,
+      message: 'Password reset link sent successfully',
+    };
   }
 
   @Post('reset-password')
   @HttpCode(HttpStatus.OK)
   async resetPassword(@Body() resetPasswordDto: ResetPasswordDto) {
-    return this.authService.resetPassword(resetPasswordDto);
+    const data = await this.authService.resetPassword(resetPasswordDto);
+    return {
+      data,
+      message: 'Password reset successful',
+    };
   }
 }
