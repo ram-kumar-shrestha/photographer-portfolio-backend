@@ -120,6 +120,15 @@ export class AuthService {
     }
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    const isOldPassword = await bcrypt.compare(newPassword, validUser.password);
+
+    if (isOldPassword) {
+      throw new BadRequestException(
+        'New password cannot be the same as the old password',
+      );
+    }
+
     await this.usersService.updatePassword(validUser.id, hashedPassword);
     await this.usersService.updateResetToken(validUser.id, null, null);
 
