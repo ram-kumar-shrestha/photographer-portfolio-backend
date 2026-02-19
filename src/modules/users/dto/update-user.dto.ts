@@ -1,11 +1,12 @@
-import { IsEmail, IsOptional, IsString } from 'class-validator';
+import { IsOptional, IsString, MinLength } from 'class-validator';
 
 export class UpdateUserDto {
   @IsOptional()
-  @IsEmail()
-  email?: string;
+  @IsString()
+  name?: string;
 
   @IsOptional()
   @IsString()
-  name?: string;
+  @MinLength(6, { message: 'Password must be at least 6 characters long' })
+  newPassword?: string;
 }
