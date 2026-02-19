@@ -1,17 +1,17 @@
 import {
+  BadRequestException,
+  ConflictException,
   Injectable,
   UnauthorizedException,
-  ConflictException,
-  BadRequestException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { UsersService } from '../users/users.service';
-import { SignupDto } from './dto/signup.dto';
-import { LoginDto } from './dto/login.dto';
-import { ForgotPasswordDto } from './dto/forgot-password.dto';
-import { ResetPasswordDto } from './dto/reset-password.dto';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
+import { UsersService } from '../users/users.service';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { LoginDto } from './dto/login.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
+import { SignupDto } from './dto/signup.dto';
 
 @Injectable()
 export class AuthService {
@@ -81,13 +81,8 @@ export class AuthService {
 
     await this.usersService.updateResetToken(user.id, hashedToken, expiry);
 
-    console.log(
-      'Reset link:',
-      `http://localhost:3000/reset-password?token=${resetToken}&email=${user.email}`,
-    );
-
     return {
-      link: `http://localhost:3000/reset-password?token=${resetToken}&email=${user.email}`,
+      link: `http://localhost:3000/reset-password?token=${resetToken}`,
       message: 'If the email exists, a reset link has been sent',
     };
   }
