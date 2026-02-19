@@ -49,6 +49,7 @@ export class AlbumsController {
   }
 
   @Get()
+  @UseGuards(JwtAuthGuard)
   async findAll() {
     const data = await this.albumsService.findAll();
     return {
@@ -68,6 +69,7 @@ export class AlbumsController {
   }
 
   @Get(':id')
+  @UseGuards(JwtAuthGuard)
   async findOne(@Param('id', new ParseUUIDPipe()) id: string) {
     const data = await this.albumsService.findOne(id);
     return {
